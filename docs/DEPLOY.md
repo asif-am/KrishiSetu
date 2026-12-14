@@ -8,9 +8,9 @@ over HTTPS.
 
 | Part | Inside the server | Public address |
 | --- | --- | --- |
-| Web app (nginx) | port 80 | `https://YOUR_HOST/` |
-| API | port 4000 | `https://YOUR_HOST/api/v1/...` |
-| Voice | port 4109 | `https://YOUR_HOST/voice/...` |
+| Web app (nginx) | port 80 | `https://harvesta.fly.dev/` |
+| API | port 4000 | `https://harvesta.fly.dev/api/v1/...` |
+| Voice | port 4109 | `https://harvesta.fly.dev/voice/...` |
 | RAG | port 4102 | internal only (API calls it) |
 | MongoDB | port 27017 | internal only |
 

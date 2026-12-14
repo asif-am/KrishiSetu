@@ -5,6 +5,8 @@ spray-decision window, soil health card interpretation and fertilizer dosing, ma
 health scanner, and a multilingual assistant whose answers are grounded in ICAR packages of
 practices and cite the document they came from.
 
+Live app: https://harvesta.fly.dev
+
 ## Stack
 
 | Part | Location | Stack |
