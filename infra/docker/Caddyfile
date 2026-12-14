@@ -1,0 +1,12 @@
+{
+	admin off
+	auto_https off
+}
+
+# HTTP entry point for the single container.
+# On Fly.io the TLS connection ends at the Fly edge; Fly forwards plain HTTP
+# to this port. On a VM, put a TLS proxy in front of it.
+:8080 {
+	encode gzip
+	reverse_proxy 127.0.0.1:80
+}

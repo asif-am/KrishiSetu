@@ -1,0 +1,67 @@
+name: AI checks
+
+on:
+  pull_request:
+    paths:
+      - 'services/api/src/ai/**'
+      - 'services/api/src/controllers/assistantController.ts'
+      - 'services/api/src/contracts/assistant.ts'
+      - 'services/api/package.json'
+      - 'services/api/package-lock.json'
+      - 'services/rag/**'
+      - '.github/workflows/ai-checks.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'services/api/src/ai/**'
+      - 'services/api/src/controllers/assistantController.ts'
+      - 'services/api/src/contracts/assistant.ts'
+      - 'services/api/package.json'
+      - 'services/api/package-lock.json'
+      - 'services/rag/**'
+      - '.github/workflows/ai-checks.yml'
+
+jobs:
+  api-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: services/api/package-lock.json
+      - name: Install API deps
+        working-directory: services/api
+        run: npm ci
+      - name: Typecheck
+        working-directory: services/api
+        run: npm run typecheck
+      - name: Unit tests
+        working-directory: services/api
+        run: npm test
+      - name: Offline eval
+        working-directory: services/api
+        run: npm run eval:ai
+
+  rag-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: services/rag/package-lock.json
+      - name: Install RAG deps
+        working-directory: services/rag
+        run: npm ci
+      - name: Typecheck
+        working-directory: services/rag
+        run: npx tsc --noEmit
+      - name: Unit tests
+        working-directory: services/rag
+        run: npm test
+      - name: Retrieval eval
+        working-directory: services/rag
+        run: npm run eval:rag

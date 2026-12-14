@@ -1,0 +1,14 @@
+
+# secrets / local configuration
+.env
+.env.*
+!.env.example
+
+# generated/runtime artifacts
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+*.pyc
+*.log

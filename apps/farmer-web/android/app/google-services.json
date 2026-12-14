@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "917416389563",
+    "project_id": "krishisetu-83543",
+    "storage_bucket": "krishisetu-83543.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:917416389563:android:de8b731ddf925373dff29e",
+        "android_client_info": {
+          "package_name": "in.harvesta.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2NEbHMClgaIaWltpxeAosbL9E8PLMf-c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,9 @@
+/* ============================================================
+   FARM AI — INDEX.CSS (MODULAR STYLESHEET MANIFEST)
+   ============================================================ */
+
+@import './tokens.css';
+@import './base.css';
+@import './primitives.css';
+@import './layout.css';
+@import './views.css';

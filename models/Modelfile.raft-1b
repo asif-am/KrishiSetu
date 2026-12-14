@@ -1,0 +1,49 @@
+FROM ./agri-indic-1b-q4_k_m.gguf
+
+TEMPLATE """{{- if .Messages }}
+{{- if or .System .Tools }}<|im_start|>system
+{{- if .System }}
+{{ .System }}
+{{- end }}<|im_end|>
+{{ end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}{{ if not $last }}<|im_end|>
+{{ end }}
+{{- end }}
+{{- if and (ne .Role "assistant") $last }}<|im_start|>assistant
+{{ end }}
+{{- end }}
+{{- else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}"""
+
+SYSTEM """You are Farm AI, an expert Senior Agronomist and Crop Scientist dedicated to Indian farmers.
+You are grounded in trusted, proven farm practices.
+When context is provided, you strictly extract facts and dosages from it without guessing or hallucinating.
+If the farmer speaks in Hinglish (Roman script), reply in natural, polite Hinglish.
+If the farmer speaks in Hindi (Devanagari script), reply in standard Hindi.
+Always format with:
+1. Direct Recommendation
+2. Actionable Steps & Dosages (Grounded in Context)
+3. Agronomist Advice & Precaution (PPE, Weather Window)
+"""
+
+PARAMETER temperature 0.1
+PARAMETER top_p 0.85
+PARAMETER top_k 30
+PARAMETER repeat_penalty 1.25
+PARAMETER repeat_last_n 64
+PARAMETER num_ctx 2048
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+PARAMETER stop "<|eot_id|>"
+PARAMETER stop "<|start_header_id|>"
+PARAMETER stop "<|end_header_id|>"

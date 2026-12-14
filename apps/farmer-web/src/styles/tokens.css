@@ -1,0 +1,138 @@
+/* ============================================================
+   FARM AI — TOKENS.CSS (CANONICAL DESIGN TOKENS)
+   ============================================================ */
+
+:root {
+  /* 1. Surface & Canvas Tokens */
+  --color-bg-canvas: #F6F7F4;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F1F5F0;
+  --color-bg-muted: #E2E8F0;
+
+  /* 2. Primary Agricultural Emerald Tokens */
+  --color-primary-50: #DCFCE7;
+  --color-primary-100: #BBF7D0;
+  --color-primary-500: #10B981;
+  --color-primary-600: #15803D;
+  --color-primary-700: #166534;
+  --color-primary-800: #14532D;
+
+  /* 3. Text & Typography Tokens */
+  --color-text-primary: #11181C;
+  --color-text-secondary: #435049;
+  --color-text-muted: #64748B;
+
+  /* 4. Border & Stroke Tokens */
+  --color-border-subtle: #DCE2D8;
+  --color-border-strong: #CBD5E1;
+
+  /* 5. Semantic Feedback Tokens */
+  --color-success-bg: #DCFCE7;
+  --color-success-text: #15803D;
+  --color-success-border: #BBF7D0;
+
+  --color-warning-bg: #FEF3C7;
+  --color-warning-text: #92400E;
+  --color-warning-border: #FDE68A;
+
+  --color-danger-bg: #FEF2F2;
+  --color-danger-text: #991B1B;
+  --color-danger-border: #FECACA;
+
+  --color-info-bg: #EFF6FF;
+  --color-info-text: #1E40AF;
+  --color-info-border: #BFDBFE;
+
+  /* 6. Strict Geometry & Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* 7. Strict Control Heights */
+  --control-h-sm: 32px;
+  --control-h-md: 40px;
+  --control-h-lg: 48px;
+
+  /* 8. 8px Base Spatial Grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* 9. Typography Scale */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* 10. Elevation Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.04);
+  --shadow-elevated: 0 20px 40px rgba(0, 0, 0, 0.12);
+
+  /* 11. Layout Dimensions */
+  --sidebar-w: 260px;
+  --header-h: 64px;
+  --bottom-dock-h: 64px;
+
+  /* Canonical Aliases */
+  --bg-canvas: var(--color-bg-canvas);
+  --bg-surface: var(--color-bg-surface);
+  --bg: var(--color-bg-canvas);
+  --bg-subtle: var(--color-bg-subtle);
+  --card: var(--color-bg-surface);
+  --card-bg: var(--color-bg-surface);
+  --card-border: var(--color-border-subtle);
+  --card-border-hover: var(--color-border-strong);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --green-950: #064E3B;
+  --green-900: #065F46;
+  --green-800: #166534;
+  --green-700: #15803D;
+  --green-600: var(--color-primary-600);
+  --green-500: var(--color-primary-500);
+  --green-100: var(--color-primary-100);
+  --green-50: var(--color-primary-50);
+
+  /* 12. Component-Level Tokens */
+  --btn-h-sm: var(--control-h-sm);
+  --btn-h-md: var(--control-h-md);
+  --btn-h-lg: var(--control-h-lg);
+  --btn-radius: var(--radius-md);
+
+  --card-radius: var(--radius-lg);
+  --card-padding-sm: 12px;
+  --card-padding-md: 16px;
+  --card-padding-lg: 24px;
+
+  --modal-backdrop-bg: rgba(15, 23, 42, 0.55);
+  --modal-backdrop-blur: 4px;
+  --modal-radius: var(--radius-lg);
+  --modal-max-w-sm: 420px;
+  --modal-max-w-md: 540px;
+
+  /* 13. Motion: one curve, three speeds. iOS-like: fast start, soft stop. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-press: 120ms;
+  --duration-fade: 180ms;
+  --duration-page: 220ms;
+}

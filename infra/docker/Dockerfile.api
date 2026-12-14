@@ -1,0 +1,51 @@
+# Production build for the Harvesta API service.
+# Build context is the repo root; this file lives in infra/docker/.
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+# Workspace manifests first (cache-friendly install layer).
+COPY package.json package-lock.json ./
+COPY services/api/package.json services/api/package.json
+COPY services/rag/package.json services/rag/package.json
+COPY services/voice/package.json services/voice/package.json
+COPY apps/farmer-web/package.json apps/farmer-web/package.json
+
+RUN npm ci --ignore-scripts --workspace=farm-ai-api --workspace=farm-ai-rag --workspace=farm-ai-voice --workspace=farmer-web --include-workspace-root
+
+# Source + shared types, then build.
+COPY tsconfig.json ./
+COPY shared/ ./shared/
+COPY services/api/ ./services/api/
+COPY services/rag/src/ ./services/rag/src/
+COPY services/rag/tsconfig.json ./services/rag/tsconfig.json
+COPY services/rag/package.json ./services/rag/package.json
+
+RUN npm --workspace=farm-ai-rag run build
+RUN npm --workspace=farm-ai-api run build
+
+FROM node:22-alpine AS runner
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV PORT=4000
+
+RUN apk add --no-cache curl
+
+COPY package.json package-lock.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/services/api/dist ./services/api/dist
+COPY --from=builder /app/services/api/package.json ./services/api/package.json
+COPY --from=builder /app/services/rag/dist ./services/rag/dist
+COPY --from=builder /app/services/rag/package.json ./services/rag/package.json
+COPY shared/ ./shared/
+COPY data/ ./data/
+COPY services/api/data/ ./services/api/data/
+
+EXPOSE 4000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
+  CMD curl -f http://localhost:4000/health || exit 1
+
+CMD ["node", "services/api/dist/server.js"]

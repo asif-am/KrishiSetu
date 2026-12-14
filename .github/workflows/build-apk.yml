@@ -1,0 +1,76 @@
+name: Build Harvesta Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: 'Backend REST API URL (e.g. https://api.yourdomain.com/api/v1)'
+        required: false
+        default: ''
+      speech_url:
+        description: 'Voice service URL (e.g. https://api.yourdomain.com/voice)'
+        required: false
+        default: ''
+      cleartext_http:
+        description: 'Enable cleartext HTTP (true only for local Wi-Fi IP testing)'
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/farmer-web/**'
+      - 'packages/**'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build shared workspace packages & farmer web bundle
+        env:
+          VITE_API_URL: ${{ github.event.inputs.api_url || vars.VITE_API_URL || 'http://localhost:4000/api/v1' }}
+          VITE_AI_SERVICE_URL: ${{ github.event.inputs.api_url && format('{0}/assistant', github.event.inputs.api_url) || vars.VITE_AI_SERVICE_URL || 'http://localhost:4000/api/v1/assistant' }}
+          VITE_SPEECH_URL: ${{ github.event.inputs.speech_url || vars.VITE_SPEECH_URL || 'http://localhost:4109' }}
+          VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY || '' }}
+        run: npm run build:web
+
+      - name: Sync Capacitor Android project
+        working-directory: apps/farmer-web
+        env:
+          CAPACITOR_HTTP_SCHEME: ${{ github.event.inputs.cleartext_http == true && 'http' || 'https' }}
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: apps/farmer-web/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Harvesta APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: harvesta-android-apk
+          path: apps/farmer-web/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

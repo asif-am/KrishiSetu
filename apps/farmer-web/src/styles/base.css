@@ -1,0 +1,211 @@
+/* ============================================================
+   FARM AI — BASE.CSS (RESETS, TYPOGRAPHY, FOCUS, KEYFRAMES)
+   ============================================================ */
+
+/* Phone screens: keep the app clear of the status bar and the gesture bar.
+   The Capacitor Android shell writes --safe-area-inset-* on the html element. */
+:root {
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  height: 100dvh;
+  overscroll-behavior: none;
+  width: 100%;
+  max-width: 100%;
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  /* The page itself never scrolls; .app-main-content scrolls instead, so the
+     top bar and the bottom dock stay stuck to the screen edges. */
+  overflow-y: hidden;
+}
+
+img, video, canvas, audio, iframe, embed, object {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  touch-action: manipulation;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+button:disabled, input:disabled, select:disabled, textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Accessibility Focus-Visible Rings */
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+/* Utility Animations */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* Missing before: thinking dots named this keyframe, so the dots stayed still. */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+/* New screens enter with a small fade and rise. No bounce. */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Screen change: a short fade so pages do not pop in. */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-content-wrapper.page-transition-in {
+  animation: pageEnter var(--duration-page, 220ms) var(--ease-out, ease) both;
+  will-change: opacity, transform;
+}
+
+/* New cards and rows enter once, from a small rise. List children stagger by 45ms. */
+.animate-in,
+.card-enter,
+.row-enter {
+  animation: riseIn var(--duration-page, 220ms) var(--ease-out, ease) both;
+}
+
+.chat-row-item {
+  animation: riseIn var(--duration-page, 220ms) var(--ease-out, ease) both;
+}
+
+/* Same tap dip as buttons, without the bounce. Cards only. No layout moves. */
+.metric-card:active,
+.crop-card:active,
+.farm-card:active,
+.universal-card-hover:active,
+.dash-weather-card:active,
+.dash-crop-row-flat:active,
+.dash-flat-row:active,
+.shortcut-btn:active,
+.suggestion-chip:active,
+.farm-tab-pill:active,
+.mode-pill:active,
+.quick-action-pill:active {
+  transform: scale(0.985);
+}
+
+/* Voice bars: animate the wrapper scale, not the bar height. Height changes cause layout work. */
+.eq-bar {
+  transform-origin: center;
+}
+
+/* Progress fills: width/height are set in JS. Scale the bar instead, so no reflow. */
+.ref-npk-fill {
+  transform-origin: left center;
+}
+
+/* Quiet transitions everywhere, so taps and page changes feel smooth. */
+a, button, input, select, textarea,
+.dock-btn, .dock-icon, .sidebar-nav-item, .metric-card {
+  transition: background-color var(--duration-fade, 180ms) var(--ease-out, ease),
+    color var(--duration-fade, 180ms) var(--ease-out, ease),
+    border-color var(--duration-fade, 180ms) var(--ease-out, ease),
+    box-shadow var(--duration-fade, 180ms) var(--ease-out, ease),
+    opacity var(--duration-fade, 180ms) var(--ease-out, ease),
+    transform var(--duration-press, 120ms) var(--ease-out, ease);
+}
+
+/* Cards answer a tap with one small, fast dip. They do not bounce. */
+.metric-card:active,
+.crop-card:active,
+.farm-card:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-content-wrapper.page-transition-in {
+    animation: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Screen Reader Only Utility */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

@@ -1,0 +1,223 @@
+export interface DistrictInfo {
+  name: string;
+  lat: number;
+  lon: number;
+}
+
+export interface StateInfo {
+  name: string;
+  lat: number;
+  lon: number;
+  districts: DistrictInfo[];
+}
+
+export const INDIAN_STATES_DATA: StateInfo[] = [
+  {
+    name: 'Uttar Pradesh',
+    lat: 26.8467,
+    lon: 80.9462,
+    districts: [
+      { name: 'Meerut', lat: 28.9845, lon: 77.7064 },
+      { name: 'Agra', lat: 27.1767, lon: 78.0081 },
+      { name: 'Varanasi', lat: 25.3176, lon: 82.9739 },
+      { name: 'Kanpur', lat: 26.4499, lon: 80.3319 },
+      { name: 'Bareilly', lat: 28.367, lon: 79.4304 },
+      { name: 'Aligarh', lat: 27.8974, lon: 78.088 },
+      { name: 'Muzaffarnagar', lat: 29.4727, lon: 77.7085 },
+      { name: 'Bulandshahr', lat: 28.4069, lon: 77.8498 },
+      { name: 'Mathura', lat: 27.4924, lon: 77.6737 },
+      { name: 'Gorakhpur', lat: 26.7606, lon: 83.3732 },
+      { name: 'Prayagraj', lat: 25.4358, lon: 81.8463 },
+      { name: 'Moradabad', lat: 28.8386, lon: 78.7733 },
+      { name: 'Jhansi', lat: 25.4484, lon: 78.5685 },
+      { name: 'Lucknow', lat: 26.8467, lon: 80.9462 },
+      { name: 'Ayodhya', lat: 26.7922, lon: 82.1998 },
+    ],
+  },
+  {
+    name: 'Punjab',
+    lat: 31.1471,
+    lon: 75.3412,
+    districts: [
+      { name: 'Ludhiana', lat: 30.901, lon: 75.8573 },
+      { name: 'Amritsar', lat: 31.634, lon: 74.8723 },
+      { name: 'Jalandhar', lat: 31.326, lon: 75.5762 },
+      { name: 'Patiala', lat: 30.3398, lon: 76.3869 },
+      { name: 'Bathinda', lat: 30.211, lon: 74.9455 },
+      { name: 'Firozpur', lat: 30.9237, lon: 74.6114 },
+      { name: 'Sangrur', lat: 30.2458, lon: 75.8421 },
+      { name: 'Hoshiarpur', lat: 31.5273, lon: 75.9149 },
+      { name: 'Gurdaspur', lat: 32.0419, lon: 75.4053 },
+    ],
+  },
+  {
+    name: 'Haryana',
+    lat: 29.0588,
+    lon: 76.0856,
+    districts: [
+      { name: 'Karnal', lat: 29.6857, lon: 76.9905 },
+      { name: 'Kurukshetra', lat: 29.9695, lon: 76.8783 },
+      { name: 'Ambala', lat: 30.3782, lon: 76.7767 },
+      { name: 'Hisar', lat: 29.1492, lon: 75.7217 },
+      { name: 'Sirsa', lat: 29.5349, lon: 75.0289 },
+      { name: 'Rohtak', lat: 28.8955, lon: 76.6066 },
+      { name: 'Panipat', lat: 29.3909, lon: 76.9635 },
+      { name: 'Sonipat', lat: 28.9931, lon: 77.0151 },
+      { name: 'Fatehabad', lat: 29.5146, lon: 75.4526 },
+      { name: 'Jind', lat: 29.3155, lon: 76.3154 },
+    ],
+  },
+  {
+    name: 'Maharashtra',
+    lat: 19.7515,
+    lon: 75.7139,
+    districts: [
+      { name: 'Nashik', lat: 19.9975, lon: 73.7898 },
+      { name: 'Pune', lat: 18.5204, lon: 73.8567 },
+      { name: 'Nagpur', lat: 21.1458, lon: 79.0882 },
+      { name: 'Solapur', lat: 17.6599, lon: 75.9064 },
+      { name: 'Kolhapur', lat: 16.705, lon: 74.2433 },
+      { name: 'Aurangabad (Chhatrapati Sambhajinagar)', lat: 19.8762, lon: 75.3433 },
+      { name: 'Ahmednagar', lat: 19.0948, lon: 74.748 },
+      { name: 'Amravati', lat: 20.932, lon: 77.7523 },
+      { name: 'Jalgaon', lat: 21.0077, lon: 75.5626 },
+      { name: 'Satara', lat: 17.6805, lon: 74.0183 },
+    ],
+  },
+  {
+    name: 'Rajasthan',
+    lat: 27.0238,
+    lon: 74.2179,
+    districts: [
+      { name: 'Sri Ganganagar', lat: 29.9038, lon: 73.8772 },
+      { name: 'Kota', lat: 25.2138, lon: 75.8648 },
+      { name: 'Alwar', lat: 27.553, lon: 76.6346 },
+      { name: 'Jaipur', lat: 26.9124, lon: 75.7873 },
+      { name: 'Hanumangarh', lat: 29.5816, lon: 74.3294 },
+      { name: 'Bikaner', lat: 28.0229, lon: 73.3119 },
+      { name: 'Jodhpur', lat: 26.2389, lon: 73.0243 },
+      { name: 'Baran', lat: 25.1011, lon: 76.5132 },
+      { name: 'Nagaur', lat: 27.2021, lon: 73.7334 },
+    ],
+  },
+  {
+    name: 'Madhya Pradesh',
+    lat: 22.9734,
+    lon: 78.6569,
+    districts: [
+      { name: 'Indore', lat: 22.7196, lon: 75.8577 },
+      { name: 'Ujjain', lat: 23.1765, lon: 75.7885 },
+      { name: 'Bhopal', lat: 23.2599, lon: 77.4126 },
+      { name: 'Mandsaur', lat: 24.0722, lon: 75.0682 },
+      { name: 'Hoshangabad (Narmadapuram)', lat: 22.7519, lon: 77.7289 },
+      { name: 'Sehore', lat: 23.2031, lon: 77.0844 },
+      { name: 'Dewas', lat: 22.9676, lon: 76.0534 },
+      { name: 'Chhindwara', lat: 22.0574, lon: 78.9382 },
+      { name: 'Jabalpur', lat: 23.1815, lon: 79.9864 },
+    ],
+  },
+  {
+    name: 'Gujarat',
+    lat: 22.2587,
+    lon: 71.1924,
+    districts: [
+      { name: 'Rajkot', lat: 22.3039, lon: 70.8022 },
+      { name: 'Unjha (Mehsana)', lat: 23.8037, lon: 72.3927 },
+      { name: 'Surat', lat: 21.1702, lon: 72.8311 },
+      { name: 'Junagadh', lat: 21.5222, lon: 70.4579 },
+      { name: 'Vadodara', lat: 22.3072, lon: 73.1812 },
+      { name: 'Amreli', lat: 21.6032, lon: 71.2221 },
+      { name: 'Bhavnagar', lat: 21.7645, lon: 72.1519 },
+      { name: 'Anand', lat: 22.5645, lon: 72.9289 },
+    ],
+  },
+  {
+    name: 'Bihar',
+    lat: 25.0961,
+    lon: 85.3131,
+    districts: [
+      { name: 'Patna', lat: 25.5941, lon: 85.1376 },
+      { name: 'Muzaffarpur', lat: 26.1209, lon: 85.3647 },
+      { name: 'Gaya', lat: 24.7914, lon: 85.0002 },
+      { name: 'Bhagalpur', lat: 25.2425, lon: 86.9842 },
+      { name: 'Darbhanga', lat: 26.1542, lon: 85.8918 },
+      { name: 'Rohtas', lat: 24.9585, lon: 84.0152 },
+      { name: 'Samastipur', lat: 25.8629, lon: 85.7811 },
+      { name: 'Begusarai', lat: 25.4182, lon: 86.1272 },
+    ],
+  },
+  {
+    name: 'West Bengal',
+    lat: 22.9868,
+    lon: 87.855,
+    districts: [
+      { name: 'Hooghly', lat: 22.9011, lon: 88.3968 },
+      { name: 'Burdwan (Purba Bardhaman)', lat: 23.2324, lon: 87.8615 },
+      { name: 'Nadia', lat: 23.471, lon: 88.5565 },
+      { name: 'Murshidabad', lat: 24.1759, lon: 88.2802 },
+      { name: 'Malda', lat: 25.0108, lon: 88.1411 },
+      { name: 'Birbhum', lat: 23.8407, lon: 87.6186 },
+    ],
+  },
+  {
+    name: 'Andhra Pradesh',
+    lat: 15.9129,
+    lon: 79.74,
+    districts: [
+      { name: 'Guntur', lat: 16.3067, lon: 80.4365 },
+      { name: 'Kurnool', lat: 15.8281, lon: 78.0373 },
+      { name: 'Krishna', lat: 16.1809, lon: 81.1303 },
+      { name: 'West Godavari', lat: 16.7107, lon: 81.0952 },
+      { name: 'Anantapur', lat: 14.6819, lon: 77.6006 },
+    ],
+  },
+  {
+    name: 'Karnataka',
+    lat: 15.3173,
+    lon: 75.7139,
+    districts: [
+      { name: 'Kolar', lat: 13.1367, lon: 78.1291 },
+      { name: 'Belagavi', lat: 15.8497, lon: 74.4977 },
+      { name: 'Shimoga', lat: 13.9299, lon: 75.5681 },
+      { name: 'Mysuru', lat: 12.2958, lon: 76.6394 },
+      { name: 'Ballari', lat: 15.1394, lon: 76.9214 },
+    ],
+  },
+  {
+    name: 'Tamil Nadu',
+    lat: 11.1271,
+    lon: 78.6569,
+    districts: [
+      { name: 'Thanjavur', lat: 10.787, lon: 79.1378 },
+      { name: 'Coimbatore', lat: 11.0168, lon: 76.9558 },
+      { name: 'Salem', lat: 11.6643, lon: 78.146 },
+      { name: 'Madurai', lat: 9.9252, lon: 78.1198 },
+      { name: 'Erode', lat: 11.341, lon: 77.7172 },
+    ],
+  },
+  {
+    name: 'Telangana',
+    lat: 18.1124,
+    lon: 79.0193,
+    districts: [
+      { name: 'Warangal', lat: 17.9689, lon: 79.5941 },
+      { name: 'Karimnagar', lat: 18.4386, lon: 79.1288 },
+      { name: 'Nalgonda', lat: 17.0577, lon: 79.2684 },
+      { name: 'Khammam', lat: 17.2473, lon: 80.1514 },
+      { name: 'Nizamabad', lat: 18.6725, lon: 78.0941 },
+    ],
+  },
+  {
+    name: 'Jharkhand',
+    lat: 23.6102,
+    lon: 85.2799,
+    districts: [
+      { name: 'Ranchi', lat: 23.3441, lon: 85.3096 },
+      { name: 'Hazaribagh', lat: 23.9937, lon: 85.3622 },
+      { name: 'Dhanbad', lat: 23.7957, lon: 86.4304 },
+      { name: 'East Singhbhum (Jamshedpur)', lat: 22.8046, lon: 86.2029 },
+      { name: 'Bokaro', lat: 23.6693, lon: 85.9456 },
+      { name: 'Deoghar', lat: 24.4826, lon: 86.6994 },
+    ],
+  },
+];

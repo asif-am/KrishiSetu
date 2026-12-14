@@ -1,0 +1,3 @@
+# V4 feature matrix
+
+Personal Farm Context; hybrid/reranked RAG; multilingual cross-language retrieval; crop lifecycle; disease scanner V2; soil history/OCR; weather risk engine; market intelligence; smart alerts; farm economics; expert cases; offline voice with barge-in; device-aware model profiles; privacy controls; AI evaluation dashboard; automated test contracts; farm analytics; government schemes; low-literacy mode.

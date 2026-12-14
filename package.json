@@ -1,0 +1,62 @@
+{
+  "name": "harvesta",
+  "private": true,
+  "workspaces": [
+    "apps/farmer-web",
+    "services/api",
+    "services/rag",
+    "services/voice"
+  ],
+  "scripts": {
+    "dev": "npm run dev:api",
+    "dev:web": "npm --workspace=farmer-web run dev",
+    "dev:api": "npm --workspace=farm-ai-api run dev",
+    "dev:rag": "npm --workspace=farm-ai-rag run dev",
+    "dev:voice": "npm --workspace=farm-ai-voice run dev",
+    "build:web": "npm --workspace=farmer-web run build",
+    "build:api": "npm --workspace=farm-ai-api run build",
+    "build:rag": "npm --workspace=farm-ai-rag run build",
+    "build:voice": "npm --workspace=farm-ai-voice run build",
+    "build": "npm run build:api && npm run build:rag && npm run build:voice && npm run build:web",
+    "start:api": "npm --workspace=farm-ai-api run start",
+    "typecheck:web": "tsc --noEmit -p apps/farmer-web/tsconfig.json",
+    "typecheck:api": "tsc --noEmit -p services/api/tsconfig.json",
+    "typecheck:rag": "tsc --noEmit -p services/rag/tsconfig.json",
+    "typecheck:voice": "tsc --noEmit -p services/voice/tsconfig.json",
+    "typecheck": "npm run typecheck:api && npm run typecheck:web",
+    "test": "node tests/test_suite.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/express-rate-limit": "^5.1.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.4.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "playwright": "^1.65.1",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.33.1",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.1",
+    "multer": "^2.5.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zod": "^4.5.4"
+  }
+}

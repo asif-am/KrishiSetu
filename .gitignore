@@ -1,0 +1,42 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+*.log
+
+.vite/
+coverage/
+# Local infrastructure secrets
+infra/docker/.env
+
+# Local data and secrets
+.env*
+**/.env
+**/.env.*
+!**/.env.example
+data/datasets/
+data/datasets/**/*.parquet
+*.parquet
+.archive/
+snapshots/
+scratch/
+tmp/
+*.tmp
+*.gguf
+models/*.gguf
+services/voice/models/*.onnx
+apps/farmer-web/android/app/src/main/assets/public/
+screenshots/
+
+# Fly.io deploy secrets
+infra/docker/.fly-secrets
+
+# Local build tools and APK output
+.tools/
+dist-apk/
+apps/farmer-web/dist-test/
+
+# Local data dumps
+backups/

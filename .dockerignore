@@ -1,0 +1,12 @@
+.git
+node_modules
+**/node_modules
+apps/farmer-web/dist
+services/api/dist
+services/rag/dist
+services/voice/dist
+apps/farmer-web/android/app/build
+screenshots
+backups
+*.log
+__pycache__

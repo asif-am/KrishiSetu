@@ -1,0 +1,149 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-harvesta_admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD is required}
+      MONGO_INITDB_DATABASE: ${MONGO_DB:-harvesta}
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.runCommand({ ping: 1 })' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - internal_network
+
+  rag:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.rag
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      RAG_PORT: 4102
+      RAG_STORE_PATH: /app/data/knowledge/knowledge_store.json
+    volumes:
+      - rag_data:/app/data/knowledge
+    expose:
+      - "4102"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:4102/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - internal_network
+
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.api
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+      rag:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      AUTH_REQUIRED: "true"
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost}
+      MONGODB_URI: mongodb://${MONGO_ROOT_USER:-harvesta_admin}:${MONGO_ROOT_PASSWORD}@mongo:27017/${MONGO_DB:-harvesta}?authSource=admin
+      RAG_SERVICE_URL: http://rag:4102
+      AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET is required}
+      ADMIN_SECRET: ${ADMIN_SECRET:?ADMIN_SECRET is required}
+      MARKET_WEBHOOK_SECRET: ${MARKET_WEBHOOK_SECRET:?MARKET_WEBHOOK_SECRET is required}
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
+      GEMINI_BASE_URL: ${GEMINI_BASE_URL:-https://generativelanguage.googleapis.com/v1beta}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-qwen/qwen3.8-27b}
+      GROQ_STT_MODEL: ${GROQ_STT_MODEL:-whisper-large-v3-turbo}
+      LOCAL_MODEL_URL: http://host.docker.internal:11434
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+    volumes:
+      - api_data:/app/data
+    expose:
+      - "4000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:4000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - internal_network
+
+  voice:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.voice
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4109
+      VOICE_PORT: 4109
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_BASE_URL: ${GROQ_BASE_URL:-https://api.groq.com/openai/v1}
+      GROQ_STT_MODEL: ${GROQ_STT_MODEL:-whisper-large-v3-turbo}
+      STT_PROVIDER: ${STT_PROVIDER:-gemini}
+      STT_MODEL: ${STT_MODEL:-gemini-3.5-flash-lite}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      AI_MODEL: ${AI_MODEL:-gemini-3.5-flash-lite}
+      TTS_PROVIDER: ${TTS_PROVIDER:-gemini}
+      TTS_MODEL: ${TTS_MODEL:-gemini-3.1-flash-tts-preview}
+      TTS_VOICE: ${TTS_VOICE:-Kore}
+      LOCAL_VOICE_URL: http://127.0.0.1:4110
+    expose:
+      - "4109"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:4109/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    networks:
+      - internal_network
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.web
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api/v1}
+        VITE_AI_SERVICE_URL: ${VITE_AI_SERVICE_URL:-/api/v1/assistant}
+        VITE_SPEECH_URL: ${VITE_SPEECH_URL:-/voice}
+        VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY:-}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-80}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost/ || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    networks:
+      - internal_network
+
+networks:
+  internal_network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  rag_data:
+  api_data:
